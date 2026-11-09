@@ -1,0 +1,16 @@
+{
+  "files": [
+    "settings_actions.h",
+    "settings_fonts.h",
+    "settings_images.cpp",
+    "settings_images.h",
+    "settings_screens.cpp",
+    "settings_screens.h",
+    "settings_structs.h",
+    "settings_styles.cpp",
+    "settings_styles.h",
+    "settings_ui.cpp",
+    "settings_ui.h",
+    "settings_vars.h"
+  ]
+}

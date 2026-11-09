@@ -1,0 +1,16 @@
+{
+  "files": [
+    "test_devices_actions.h",
+    "test_devices_fonts.h",
+    "test_devices_images.cpp",
+    "test_devices_images.h",
+    "test_devices_screens.cpp",
+    "test_devices_screens.h",
+    "test_devices_structs.h",
+    "test_devices_styles.cpp",
+    "test_devices_styles.h",
+    "test_devices_ui.cpp",
+    "test_devices_ui.h",
+    "test_devices_vars.h"
+  ]
+}

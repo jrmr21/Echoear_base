@@ -1,6 +1,21 @@
+file(GLOB_RECURSE SOURCES
+    "*.c"
+    "task/*.c"
+    "ui_manager/*.c"
+    "ui_manager/*.cpp"
+    "app/*.c"
+    "app/*.cpp"
+    "drivers/*.cpp"
+    "drivers/*.c"
+)
+
 idf_component_register(
-    SRCS "main.c"
-    INCLUDE_DIRS "."
+    SRCS    ${SOURCES}
+    INCLUDE_DIRS    "."
+                    "./task"
+                    "./ui_manager"
+                    "./app"
+                    "./drivers"
     PRIV_REQUIRES
         esp_wifi
         esp_netif
