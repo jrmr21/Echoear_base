@@ -28,11 +28,17 @@
 
 
 /* ----------       task demo      ----------*/
-#define TASK_ID_DEMO    1
-#define TASK_NAME_DEMO  "TASK DEMO "
+#define TASK_ID_DEMO        1
+#define TASK_ID_SPEAKER     2
+
+#define TASK_NAME_DEMO      "TASK DEMO "
+#define TASK_NAME_SPAKER    "TASK SPEAKER "
 
 uint8_t         create_task_demo();
+uint8_t         create_task_speaker();
+
 static void     task_demo(void *arg);
+static void     task_speaker(void *arg);
 /* ------------------------------------------*/
 
 

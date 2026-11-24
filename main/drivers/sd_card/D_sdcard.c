@@ -2,6 +2,7 @@
 #include "memory_settings.h"
 #include "sdmmc_cmd.h"
 #include "esp_log.h"
+#include "dirent.h"
 
 
 
@@ -10,6 +11,10 @@ extern memory_setting_t memory_setting;
 static FILE             *fw         = NULL;
 static sdmmc_card_t     *sdcard     = NULL;
 static bsp_sdcard_cfg_t cfg         = {0};
+
+    // local index refresh after call :
+    //  update_index_file(char* path);
+static sdcard_index_t   local_files_index;
 
 
 esp_err_t init_sdcard()
@@ -157,3 +162,49 @@ esp_err_t read_cursor_sd_card(char* path, sdcard_buff_t *buff, uint32_t start_ch
     return (ESP_OK);
 }
 
+void update_index_file(const char *path)
+{
+    local_files_index.size = 0;
+
+    char local_path[MAX_CHAR_PATH] = BSP_SD_MOUNT_POINT;
+    strcat(local_path, path);
+
+    DIR *dossier = opendir(local_path);
+    if (dossier == NULL) {
+        perror(local_path);
+        return;
+    }
+
+    struct dirent *entree;
+    while ((entree = readdir(dossier)) != NULL) 
+    {
+        if (strcmp(entree->d_name, ".") == 0 ||
+                strcmp(entree->d_name, "..") == 0) 
+        {
+            continue;
+        }
+
+        if ((strlen(entree->d_name) < 128) && (local_files_index.size < 32))
+        {
+            memcpy(local_files_index.content[local_files_index.size], 
+                entree->d_name, strlen(entree->d_name)*sizeof(char));
+
+            local_files_index.size++;
+        }
+    }
+
+    closedir(dossier);
+}
+
+uint8_t get_size_index_file()
+{
+    return (local_files_index.size);
+}
+
+void get_name_index_file(uint8_t index, char* out)
+{
+    memcpy(out, local_files_index.content[index], 
+        strlen(local_files_index.content[index]) * sizeof(char));
+    
+    out[strlen(local_files_index.content[index])] = '\0';
+}

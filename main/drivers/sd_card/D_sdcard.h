@@ -30,14 +30,21 @@ typedef struct {
 
 }sdcard_buff_t;
 
+typedef struct {
+    char        content[32][128];
+    uint8_t     size;
+}sdcard_index_t;
 
-esp_err_t init_sdcard ();
-esp_err_t deinit_sdcard ();
+esp_err_t   init_sdcard ();
+esp_err_t   deinit_sdcard ();
 
-void set_status_sdcard(bool in);
-bool get_status_sdcard(void);
+void    set_status_sdcard(bool in);
+bool    get_status_sdcard(void);
 
-uint32_t get_size_file(char* path);
+uint32_t    get_size_file(char* path);
+void        update_index_file(const char *path);
+uint8_t     get_size_index_file();
+void        get_name_index_file(uint8_t index, char* out);
 
 esp_err_t write_sd_card(char* path, char *in);
 esp_err_t read_sd_card(char* path, sdcard_buff_t *buff);
