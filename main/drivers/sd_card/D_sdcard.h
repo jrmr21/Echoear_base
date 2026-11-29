@@ -47,8 +47,8 @@ uint8_t     get_size_index_file();
 void        get_name_index_file(uint8_t index, char* out);
 
 esp_err_t write_sd_card(char* path, char *in);
-esp_err_t read_sd_card(char* path, sdcard_buff_t *buff);
-esp_err_t read_cursor_sd_card(char* path, sdcard_buff_t *buff, uint32_t start_char);
+esp_err_t read_sd_card(const char* path, sdcard_buff_t *buff);
+esp_err_t read_cursor_sd_card(const char* path, sdcard_buff_t *buff, uint32_t start_char);
 
 #ifdef __cplusplus
 }

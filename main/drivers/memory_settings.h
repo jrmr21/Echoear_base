@@ -18,9 +18,9 @@ typedef struct
 static memory_setting_t memory_setting = {
     .soft_version       = 1,
     .sdcard_status      = false,
-    .screen_brightness  = 35,
+    .screen_brightness  = 0,
     .hostspot_status    = false,
-    .volume             = 100,
+    .volume             = 12,
     .battery_level      = 50,
 };
 

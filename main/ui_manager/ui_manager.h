@@ -8,7 +8,7 @@
 #include "ui/manager_actions.h"
 
 
-#define NUMBER_OF_APP 3
+#define NUMBER_OF_APP 4
 
 
 // ---- set btn app ui position ----

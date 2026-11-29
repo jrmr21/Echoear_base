@@ -1,7 +1,12 @@
 #include "app_companion_ui.h"
 #include <math.h>
+
+#include "drivers/audio/D_speaker.h"
+
 #ifdef __cplusplus
+
 extern "C" void action_return_call(lv_event_t *e);
+
 namespace f_app_companion
 {
     static lv_obj_t *screen, *portrait, *title, *counter;
@@ -115,6 +120,7 @@ namespace f_app_companion
             const int cheek_y = y + 97;
             stroke(layer, cheek_x, cheek_y, cheek_x + 17, cheek_y, 10, PINK);
         }
+
         if (emotion == JOYEUX)
         {
             // Filled half-disc smile.
@@ -124,7 +130,10 @@ namespace f_app_companion
                 stroke(layer, x+125-half, y+105+row, x+125+half, y+105+row, 2, PINK);
             }
         }
-        else if (emotion == AMOUREUX) curve(layer, x+106, y+108, 40, 17, 9, AQUA);
+        else if (emotion == AMOUREUX)
+        {
+            curve(layer, x+106, y+108, 40, 17, 9, AQUA);
+        } 
         else if (emotion == TRISTE)
         {
             curve(layer, x+106, y+131, 40, -18, 9, AQUA);
@@ -160,9 +169,24 @@ namespace f_app_companion
         lv_label_set_text(title, names[emotion]);
         lv_label_set_text_fmt(counter, "%u / 4", (unsigned)emotion + 1);
         lv_obj_invalidate(portrait);
+
+        switch ( value)
+        {
+            case JOYEUX:
+                play_audio("/sounds/surprise.wav");
+                break;
+            case AMOUREUX:
+                play_audio("/sounds/robot_blip.wav");
+                break;
+            default:
+                break;
+        }
     }
+
     Emotion get_emotion() { return emotion; }
+
     void ui_tick() {}
+    
     static void next(lv_event_t *)
     {
         set_emotion((Emotion)((emotion + 1) % EMOTION_COUNT));

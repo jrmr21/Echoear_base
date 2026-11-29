@@ -30,7 +30,9 @@ static void task_demo(void *arg)
     
         lv_mem_monitor_t mem;
 
-        if (bsp_display_lock(100)) {
+        /*
+        if (bsp_display_lock(100)) 
+        {
             lv_mem_monitor(&mem);
             bsp_display_unlock();
 
@@ -39,7 +41,7 @@ static void task_demo(void *arg)
                      (unsigned)mem.total_size,
                      (unsigned)mem.free_size,
                      (unsigned)mem.free_biggest_size);
-        }
+        }*/
 
         vTaskDelay(pdMS_TO_TICKS(1000));
     }

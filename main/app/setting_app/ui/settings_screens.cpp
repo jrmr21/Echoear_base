@@ -6,7 +6,7 @@
 #include "settings_vars.h"
 #include "settings_ui.h"
 
-
+#include <iostream>
 
 #include <string.h>
 
@@ -248,6 +248,7 @@ void create_screen_main() {
                                     lv_obj_set_size(obj, 150, 10);
 
                                         // custom code
+                                        // fail here
                                     lv_slider_set_value(obj, get_var_var_volume(), LV_ANIM_OFF);
                                     
                                     lv_obj_add_event_cb(obj, action_set_sound_volume, LV_EVENT_RELEASED, (void *)0);

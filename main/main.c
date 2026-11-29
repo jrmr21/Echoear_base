@@ -52,7 +52,7 @@ void app_main(void)
     printf("PSRAM : %zu octets libres\n", heap_caps_get_free_size(psram));
 */
 
-    test_play_audio();
+    play_audio("/sounds/surprise.wav");
 
     while (1)
     {

@@ -121,7 +121,7 @@ esp_err_t write_sd_card(char* path, char *in)
 }
 
 
-esp_err_t read_sd_card(char* path, sdcard_buff_t *buff)
+esp_err_t read_sd_card(const char* path, sdcard_buff_t *buff)
 {
     char local_path[MAX_CHAR_PATH] =   BSP_SD_MOUNT_POINT;
     strcat(local_path, path);
@@ -130,7 +130,6 @@ esp_err_t read_sd_card(char* path, sdcard_buff_t *buff)
     fw = fopen(local_path, "r");
     if (fw == NULL) 
         return (ESP_FAIL);
-
 
     fgets(buff->content, buff->lenght, fw);
     if (fclose(fw) == EOF) 
@@ -141,12 +140,12 @@ esp_err_t read_sd_card(char* path, sdcard_buff_t *buff)
     return (ESP_OK);
 }
 
-esp_err_t read_cursor_sd_card(char* path, sdcard_buff_t *buff, uint32_t start_char)
+esp_err_t read_cursor_sd_card(const char* path, sdcard_buff_t *buff, uint32_t start_char)
 {
     char local_path[MAX_CHAR_PATH] =   BSP_SD_MOUNT_POINT;
     strcat(local_path, path);
 
-    // Read SD card specific info from the test.txt file
+    // Read SD card specific
     fw = fopen(local_path, "r");
     if (fw == NULL) 
         return (ESP_FAIL);
@@ -196,6 +195,7 @@ void update_index_file(const char *path)
     closedir(dossier);
 }
 
+    // get size list of index
 uint8_t get_size_index_file()
 {
     return (local_files_index.size);

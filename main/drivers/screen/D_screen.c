@@ -39,7 +39,7 @@ esp_err_t init_screen_lvgl()
     }
 
         // set brightness
-    ret = bsp_display_brightness_set(get_brightness_level());
+    ret = set_brightness_level(40);//bsp_display_brightness_set(get_brightness_level());
 
     return (ret);
 }

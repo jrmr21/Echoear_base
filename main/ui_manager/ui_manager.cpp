@@ -16,6 +16,7 @@ void init_local_manager()
     f_app_setting::get_app_declaration(&list_app[0]);
     f_app_test_devices::get_app_declaration(&list_app[1]);
     f_app_companion::get_app_declaration(&list_app[2]);
+    f_app_play_music::get_app_declaration(&list_app[3]);
 }
 
 void create_start_btn_app(lv_obj_t *parent_obj )

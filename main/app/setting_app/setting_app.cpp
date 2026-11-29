@@ -4,6 +4,7 @@
 #include "drivers/memory_settings.h"
 #include "drivers/screen/D_screen.h"
 #include "drivers/sd_card/D_sdcard.h"
+#include "drivers/audio/D_speaker.h"
 
 
 void start_setting_app()
@@ -82,6 +83,7 @@ uint8_t get_var_var_volume()
 void set_var_var_volume(uint8_t value)
 {
     memory_setting.volume = value;
+    set_audio_level(value);
 }
 
 uint8_t get_var_var_status_battery()
