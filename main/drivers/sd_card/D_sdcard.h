@@ -5,19 +5,17 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 
-//#include "esp_spiffs.h"
 #include "esp_vfs_fat.h"
 #include "bsp/esp_vocat.h"
 
+#include "../../define_header.h"
+
 /*
-
     differents path -> /sounds, /img
-
 */
 
 #define MAX_CHAR_PATH        64
 #define DSCARD_DRIVER_FLAG   "SDCARD DRIVER"
-//#define DEBUG_DRIVERS
 
 
 #ifdef __cplusplus

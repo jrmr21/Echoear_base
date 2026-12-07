@@ -22,7 +22,7 @@ esp_err_t init_sdcard()
     esp_err_t err;
     err = bsp_sdcard_sdmmc_mount(&cfg);
 
-#ifdef DEBUG_DRIVERS
+#ifdef DEBUG_SD_DRIVERS
     if (err != ESP_OK) {
         ESP_LOGE(DSCARD_DRIVER_FLAG, "Failed to mount the SD card");
     }
@@ -35,8 +35,10 @@ esp_err_t init_sdcard()
         sdcard = bsp_sdcard_get_handle();
         set_status_sdcard(true);
 
+#ifdef DEBUG_SD_DRIVERS
         sdmmc_card_print_info(stdout, sdcard);
-        //ESP_LOGI(DSCARD_DRIVER_FLAG, "size ->%d", sdcard->is_mem );
+        ESP_LOGI(DSCARD_DRIVER_FLAG, "size ->%d", sdcard->is_mem );
+#endif
         //  sdcard->cid.name
     }
     else
@@ -53,7 +55,7 @@ esp_err_t deinit_sdcard()
     esp_err_t err;
     err = bsp_sdcard_unmount();
 
-#ifdef DEBUG_DRIVERS
+#ifdef DEBUG_SD_DRIVERS
     if (err != ESP_OK) {
         ESP_LOGE(DSCARD_DRIVER_FLAG, "Failed to unmount the SD card");
     }
@@ -83,8 +85,10 @@ uint32_t get_size_file(char* path)
         return 1;
     }
 
-    //printf("Informations pour : %s\n", local_path);
-    //printf("Taille du fichier : %ld octets\n", fileStat.st_size);
+#ifdef DEBUG_SD_DRIVERS
+    ESP_LOGI(DSCARD_DRIVER_FLAG,"Informations pour : %s\n", local_path);
+    ESP_LOGI(DSCARD_DRIVER_FLAG,"Taille du fichier : %ld octets\n", fileStat.st_size);
+#endif
 
     return (fileStat.st_size);
 }

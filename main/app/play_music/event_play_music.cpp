@@ -17,7 +17,7 @@ extern "C" void action_play_music(lv_event_t *e)
     {
         if (xQueueSend(*music_queue, track, 0) != pdTRUE)
         {
-            ESP_LOGW("MUSIC", "Queue pleine");
+            ESP_LOGW("APP MUSIC", "Queue pleine");
         }
     }
 }

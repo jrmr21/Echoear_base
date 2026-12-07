@@ -195,8 +195,15 @@ void create_screen_main() {
                                     // slider_brightness
                                     lv_obj_t *obj = lv_slider_create(parent_obj);
                                     objects.slider_brightness = obj;
-                                    lv_obj_set_pos(obj, 12, 28);
-                                    lv_obj_set_size(obj, 150, 10);
+
+                                        // edit
+                                    lv_obj_set_pos(obj, 25, 35);
+                                    lv_obj_set_size(obj, 150, 12);
+                                /*
+                                        lv_obj_set_pos(obj, 12, 28);
+                                        lv_obj_set_size(obj, 150, 10);
+                                */
+                                    
                                     lv_slider_set_range(obj, 15, 100);
                                     
                                         // custom code
@@ -244,8 +251,10 @@ void create_screen_main() {
                                     // slider_sound
                                     lv_obj_t *obj = lv_slider_create(parent_obj);
                                     objects.slider_sound = obj;
-                                    lv_obj_set_pos(obj, 12, 28);
-                                    lv_obj_set_size(obj, 150, 10);
+                                    
+                                    //lv_obj_set_pos(obj, 12, 28);
+                                    lv_obj_set_pos(obj, 25, 35);
+                                    lv_obj_set_size(obj, 150, 12);  //h=10
 
                                         // custom code
                                         // fail here

@@ -25,12 +25,15 @@ static void task_speaker(void *arg)
 
     while (1)
     {
+#ifdef DEBUG_AUDIO_DRIVER
         ESP_LOGI(TASK_NAME_SPAKER, "task audio running ");
+#endif
 
         if (xQueueReceive(*music_queue, &play_id, portMAX_DELAY) == pdTRUE)
         {
-            ESP_LOGI("MUSIC", "Piste recue : %d", play_id);
-            
+#ifdef DEBUG_AUDIO_DRIVER
+            ESP_LOGI(DRIVER_AUDIO_TAG, "Piste recue : %d", play_id);
+#endif
             char sound[128] = "/sounds/";
             get_name_index_file(play_id, &sound[8]);
             play_audio(sound);

@@ -9,6 +9,7 @@
 
 #include "esp_err.h"    // debug
 #include "esp_log.h"
+#include "../define_header.h"
 /* ------------------------------------------*/
 
 

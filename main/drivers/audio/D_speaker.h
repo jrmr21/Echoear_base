@@ -8,9 +8,12 @@
 
 #include "header_all_task.h"
 #include "drivers/sd_card/D_sdcard.h"
+#include "../../define_header.h"
 
 
 #define WAV_START_BIT_FREQ  24 // size 4 bytes
+#define DRIVER_AUDIO_TAG    "AUDIO DRIVER"
+
 
 #ifdef __cplusplus
 extern "C" {

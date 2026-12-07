@@ -22,28 +22,48 @@ static void task_demo(void *arg)
 
     ESP_LOGI(TASK_NAME_DEMO, "task %d create", task_id);
     
+#ifdef DEBUG_SHOW_RAM
+    uint32_t interne, psram;
+#endif
+
     while (1)
     {
-        
-        //ESP_LOGI(TASK_NAME_DEMO, "task#%d is running on core#%d", task_id, core_id);
 
-    
+#ifdef DEBUG_SHOW_RAM_LVG
         lv_mem_monitor_t mem;
 
-        /*
         if (bsp_display_lock(100)) 
         {
             lv_mem_monitor(&mem);
             bsp_display_unlock();
 
+            ESP_LOGI("LVGL_MEM", "- -");
             ESP_LOGI("LVGL_MEM",
-                     "Total=%u | Libre=%u | Plus grand bloc=%u",
+                     "          Total=%u | Libre=%u | Plus grand bloc=%u",
                      (unsigned)mem.total_size,
                      (unsigned)mem.free_size,
                      (unsigned)mem.free_biggest_size);
-        }*/
+            ESP_LOGI("LVGL_MEM", "- -");
+        }
 
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        ESP_LOGI(TASK_NAME_DEMO, "task#%d is running on core#%d", task_id, core_id);
+#endif
+
+#ifdef DEBUG_SHOW_RAM
+        interne = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
+        psram = MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT;
+
+        ESP_LOGI("ESP_MEM", "- -");
+        ESP_LOGI("ESP_MEM",
+                     "          RAM free=%zu | PSRAM free=%zu | Plus grand bloc=%zu",
+                     heap_caps_get_free_size(interne),
+                     heap_caps_get_free_size(psram),
+                     heap_caps_get_largest_free_block(interne));
+        ESP_LOGI("ESP_MEM", "- -");
+
+
+#endif
+        vTaskDelay(pdMS_TO_TICKS(2500));
     }
 
     vTaskDelete(NULL);

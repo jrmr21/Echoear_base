@@ -9,12 +9,14 @@ static QueueHandle_t music_queue;
 esp_err_t init_speaker()
 {
     speaker_handle = bsp_audio_codec_speaker_init();
-    set_audio_level(25);
+    set_audio_level(memory_setting.volume);
 
     music_queue = xQueueCreate(1, sizeof(uint8_t));
     if (music_queue == NULL)
     {
-        ESP_LOGE("MUSIC", "Creation queue impossible");
+#ifdef DEBUG_AUDIO_DRIVER
+        ESP_LOGE(DRIVER_AUDIO_TAG, "Creation queue impossible");
+#endif
     }
 
     create_task_speaker();
@@ -52,10 +54,11 @@ esp_err_t get_wave_header(const char* path, esp_codec_dev_sample_info_t *in)
     in->sample_rate         = freq;
     in->bits_per_sample     = (buff.content[35] << 8) | buff.content[34];
 
-    printf("\n bit %d \n", in->bits_per_sample);
-
-        // force set value (possible 8, 12, 16)
-    if (in->bits_per_sample == 0) 
+#ifdef DEBUG_AUDIO_DRIVER
+    ESP_LOGI(DRIVER_AUDIO_TAG," bit %d \n", in->bits_per_sample);
+#endif
+        
+    if (in->bits_per_sample == 0) // value (possible 8, 12, 16)
         return (ESP_FAIL);
 
     return (ESP_OK);
@@ -71,24 +74,25 @@ esp_err_t   play_audio(const char* path)
     int16_t                     samples[512];
     size_t                      count;
 
-
-        // get wav header    
+        // get wav header
     if (get_wave_header(path, &format) != ESP_OK)
-        return (ESP_FAIL);
-    
+        return (ESP_FAIL);    
 
     FILE *file = fopen(new_path, "rb");
     if (file == NULL) 
     {
-        ESP_LOGE("test audio", "Impossible d'ouvrir %s", new_path);
+#ifdef DEBUG_AUDIO_DRIVER
+        ESP_LOGE(DRIVER_AUDIO_TAG, "Impossible d'ouvrir %s", new_path);
+#endif
         return (ESP_FAIL);
     }
-
 
     int result = esp_codec_dev_open(speaker_handle, &format);
     if (result == ESP_CODEC_DEV_OK) 
     {
-        printf("\nplay sound !!\n");
+#ifdef DEBUG_AUDIO_DRIVER
+        ESP_LOGI(DRIVER_AUDIO_TAG, "Lecture audio");
+#endif
 
         int16_t samples[512];
         size_t count;
@@ -99,8 +103,11 @@ esp_err_t   play_audio(const char* path)
                 speaker_handle, samples, (int)(count * sizeof(samples[0])));
         }
 
-        if (ferror(file)) {
-            ESP_LOGE("test audio", "Erreur de lecture de %s", path);
+        if (ferror(file))
+        {
+#ifdef DEBUG_AUDIO_DRIVER
+            ESP_LOGE(DRIVER_AUDIO_TAG, "Erreur de lecture de %s", path);
+#endif
         }
 
         esp_codec_dev_close(speaker_handle);

@@ -4,7 +4,7 @@
 #include "drivers/screen/D_screen.h"
 #include "drivers/sd_card/D_sdcard.h"
 #include "drivers/audio/D_speaker.h"
-
+#include "drivers/ble/ble.h"
 
 void app_main(void)
 {
@@ -29,6 +29,13 @@ void app_main(void)
         // error audio
     }
 
+    nvs_flash_init();  // Si NVS n'est pas déjà initialisée.
+
+    ret = init_driver_ble();
+    if (ret != ESP_OK)
+    {
+
+    }
 
     if (ret ==ESP_OK)
     {
@@ -42,17 +49,10 @@ void app_main(void)
         bsp_display_unlock();
     }
 
-/*
-    const uint32_t interne = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
-    const uint32_t psram = MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT;
-
-    printf("RAM interne : %zu octets libres, plus gros bloc %zu\n",
-       heap_caps_get_free_size(interne),
-       heap_caps_get_largest_free_block(interne));
-    printf("PSRAM : %zu octets libres\n", heap_caps_get_free_size(psram));
-*/
-
     play_audio("/sounds/surprise.wav");
+
+    uint64_t l_filter    = 112222;
+    ble_scan_filter(15, &l_filter);
 
     while (1)
     {

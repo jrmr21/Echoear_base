@@ -17,6 +17,8 @@ idf_component_register(
                     "./app"
                     "./drivers"
     PRIV_REQUIRES
+        bt
+        nimble_central_utils
         esp_wifi
         esp_netif
         esp_event
